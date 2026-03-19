@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: react-prac-deploy
+  namespace: test-ns
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: react-prac
+  template:
+    metadata:
+      labels:
+        app: react-prac
+    spec:
+      containers:
+        - name: frontend
+          image: asif1993/react-prac:v1
+          ports:
+            - containerPort: 80

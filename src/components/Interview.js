@@ -24,7 +24,7 @@ function Interview({ questions }) {
 
     // 2. Manage WebSocket lifecycle
     useEffect(() => {
-        const socket = new WebSocket("ws://localhost:8000/ws");
+        const socket = new WebSocket("wss://localhost:8000/ws");
         socketRef.current = socket;
 
         socket.onopen = () => console.log("WebSocket Connected ✅");
@@ -58,7 +58,7 @@ function Interview({ questions }) {
         formData.append("qalist", JSON.stringify(qalist));
 
         try {
-            const response = await axios.post("http://127.0.0.1:8000/evaluate-interview", formData);
+            const response = await axios.post("https://test-backend.c-321a6c0.stage.kyma.ondemand.com/evaluate-interview", formData);
             setResults(response.data);
         } catch (error) {
             console.error("Submission failed", error);

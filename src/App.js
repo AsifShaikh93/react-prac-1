@@ -9,7 +9,7 @@ function App() {
   const [interviewStarted, setInterviewStarted] = useState(false);
 
   const handleRole = async (role) => {
-    const BACKEND_URL = "http://127.0.0.1:8000";
+    const BACKEND_URL = "https://test-backend.c-321a6c0.stage.kyma.ondemand.com";
     try {
       const response = await axios.post(`${BACKEND_URL}/generate-questions`, { role: role });
       if (response.data && response.data.questions) {

@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: react-prac-svc
+  namespace: test-ns
+spec:
+  selector:
+    app: react-prac
+  ports:
+    - port: 80
+      targetPort: 80
