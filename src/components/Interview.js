@@ -24,7 +24,7 @@ function Interview({ questions }) {
 
     // 2. Manage WebSocket lifecycle
     useEffect(() => {
-        const socket = new WebSocket("wss://localhost:8000/ws");
+        const socket = new WebSocket("wss://test-backend.c-321a6c0.stage.kyma.ondemand.com/ws");
         socketRef.current = socket;
 
         socket.onopen = () => console.log("WebSocket Connected ✅");
