@@ -14,7 +14,6 @@ function Interview({ questions }) {
         currentQRef.current = currentQ;
     }, [currentQ]);
 
-    // 1. Initialize qalist correctly once
     useEffect(() => {
         if (questions && questions.length > 0) {
             const initial = questions.map(q => ({ question: q, answer: "" }));
@@ -22,12 +21,11 @@ function Interview({ questions }) {
         }
     }, [questions]);
 
-    // 2. Manage WebSocket lifecycle
     useEffect(() => {
         const socket = new WebSocket("wss://test-backend.c-321a6c0.stage.kyma.ondemand.com/ws");
         socketRef.current = socket;
 
-        socket.onopen = () => console.log("WebSocket Connected ✅");
+        socket.onopen = () => console.log("WebSocket Connected ...");
 
         socket.onmessage = (event) => {
             if (event.data) {
@@ -43,7 +41,7 @@ function Interview({ questions }) {
             }
         };
 
-        socket.onerror = (err) => console.error("WebSocket Error ❌", err);
+        socket.onerror = (err) => console.error("WebSocket Error ...", err);
 
         return () => {
             if (socketRef.current) {
@@ -54,7 +52,6 @@ function Interview({ questions }) {
 
     const handleSubmit = async () => {
         const formData = new FormData();
-        // Send as a plain string so the backend can json.loads() it
         formData.append("qalist", JSON.stringify(qalist));
 
         try {
@@ -67,12 +64,10 @@ function Interview({ questions }) {
 
     if (results) return <Result results={results} />;
 
-    // Safety check for empty questions
     if (!questions || questions.length === 0) return <p>Loading questions...</p>;
 
     return (
         <div style={{ padding: "20px" }}>
-            {/* Displaying the question specifically from the questions array */}
             <h3>Question {currentQ + 1}:</h3>
             <p style={{ fontSize: "1.2rem", fontWeight: "bold" }}>
                 {questions[currentQ]}
