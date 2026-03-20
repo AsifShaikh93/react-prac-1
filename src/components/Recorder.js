@@ -42,7 +42,6 @@ function Recorder({ socket }) {
         processor.connect(audioContext.destination);
 
         processor.onaudioprocess = (e) => {
-            // Use the socket passed from Interview.jsx
             if (!socket || socket.readyState !== WebSocket.OPEN) return;
 
             const input = e.inputBuffer.getChannelData(0);
